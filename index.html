@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Amazon Refund Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,650;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="gate" class="gate-wrap" style="display:flex">
+    <div>
+      <h1 style="margin:0 0 8px;font-size:22px">Amazon Refund Tracker</h1>
+      <p>Enter access code</p>
+      <input id="pw" type="password" autofocus>
+      <button type="button" class="btn active" id="go">Open</button>
+      <p id="err" style="color:#b91c1c;margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div id="app">
+    <header class="top">
+      <h1>Amazon Refund Tracker</h1>
+      <div class="sub" id="asof"></div>
+      <div class="counts" id="hdr-counts"></div>
+    </header>
+    <div class="summary" id="summary"></div>
+    <p class="coverage" id="coverage"></p>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search order, item, card…">
+        <label>Method
+          <select id="method">
+            <option value="">All methods</option>
+            <option value="card">Card</option>
+            <option value="gift_card">Gift card / Amazon balance</option>
+            <option value="original_payment">Original payment method</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+        <span id="shown" class="sort-mode"></span>
+        <div class="actions">
+          <button type="button" class="btn" id="viewCards">Cards</button>
+          <button type="button" class="btn" id="viewTable">Table</button>
+          <button type="button" class="btn" id="modeMulti">Multi-sort</button>
+          <button type="button" class="btn" id="modeSingle">Single sort</button>
+          <button type="button" class="btn ghost" id="clearSorts">Clear sorts</button>
+        </div>
+      </div>
+      <div class="sort-mode" id="sortState"></div>
+    </div>
+    <div class="list-only" id="list"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
